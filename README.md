@@ -261,7 +261,11 @@ These seem implemented fully, but unused for now!
 
 ## Changelog
 
-### Version 0.8.1.10402
+### Unreleased
+
+- Repair paint bundles with a broken preload table before loading them. Some bundle tools (KitsunePaint's `build_bundle.py` since April 2026, used for Kitsune Washitsu) prune the AssetBundle's `m_PreloadTable` but keep the old `preloadIndex` values in `m_Container`, so the index points past the end of the table. Unity does not check that range in release builds: `LoadAsset` reads past the table and "preloads" whatever objects those bytes happen to name. Those vanilla objects (gun and zombie prefabs, the farm truck) lose their scripts, and a pooled block prefab later fails to clone with `The file 'none' is corrupted!` and a native crash in `GameObjectPool/PoolItem:Instantiate`, usually just after spawning.
+
+  OCB now reads each paint bundle's AssetBundle object before loading it (only the small serialized file, not the texture data). If every container entry is in range, the bundle loads exactly as before through `AssetBundleManager.LoadAssetBundle`. If not, the bad entries are pointed at the asset itself, the bundle is loaded from memory with `AssetBundle.LoadFromMemory`, registered under the same key, and a warning names the file. Paint ids, texture order and the bundle on disk are unchanged. Uncompressed and LZ4 bundles are checked; LZMA bundles load as before.
 
 - Make the fork identifiable in a support log. Previously `ModInfo.xml` carried a bare `0.8.1`, so 7DTD logged `Loaded Mod: OcbCustomTextures (0.8.1)` -- indistinguishable from stock upstream, and PaintUnlocked's `INCOMPATIBLE OcbCustomTextures` diagnostic (which echoes `Reported version:`) could not confirm which build a user had actually installed.
 

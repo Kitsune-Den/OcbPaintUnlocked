@@ -24,7 +24,7 @@ public class TextureAssetUrl
         if (Path.IsBundle)
         {
             // Try to load the (cached) asset bundle resource (once)
-            AssetBundleManager.Instance.LoadAssetBundle(Path.BundlePath);
+            SafeBundleLoader.LoadAssetBundle(Path.BundlePath);
         }
         // Support different face textures
         Assets = Path.AssetName.Split(',');

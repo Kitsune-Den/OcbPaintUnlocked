@@ -90,6 +90,9 @@
     <Reference Include="UnityEngine.ImageConversionModule">
       <HintPath>$(PATH_7D2D_MANAGED)\UnityEngine.ImageConversionModule.dll</HintPath>
     </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(PATH_7D2D_MANAGED)\UnityEngine.AssetBundleModule.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Harmony\GrassTextures.cs" />
@@ -98,6 +101,8 @@
     <Compile Include="Utils\HarmonyPropertyProxy.cs" />
     <Compile Include="Utils\OcbTextureDumper.cs" />
     <Compile Include="Utils\OcbTextureUtils.cs" />
+    <Compile Include="Utils\BundlePreloadRepair.cs" />
+    <Compile Include="Utils\SafeBundleLoader.cs" />
     <Compile Include="Utils\CompatCustomAvatars.cs" />
     <Compile Include="Library\CustomTexturesCmd.cs" />
     <Compile Include="Harmony\CustomTextures.cs" />
