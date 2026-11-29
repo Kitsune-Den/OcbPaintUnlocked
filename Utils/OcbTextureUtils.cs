@@ -108,7 +108,7 @@ public static class OcbTextureUtils
             {
                 idx = int.Parse(asset.Substring(
                     start + 1, asset.Length - start - 2));
-                AssetBundleManager.Instance.LoadAssetBundle(bundle);
+                SafeBundleLoader.LoadAssetBundle(bundle);
                 return AssetBundleManager.Instance.Get<Texture>(
                     bundle, asset.Substring(0, start));
             }
@@ -119,7 +119,7 @@ public static class OcbTextureUtils
         }
         else if (!string.IsNullOrWhiteSpace(bundle))
         {
-            AssetBundleManager.Instance.LoadAssetBundle(bundle);
+            SafeBundleLoader.LoadAssetBundle(bundle);
             return AssetBundleManager.Instance.Get<Texture>(bundle, asset);
         }
         // Experimental feature to create uniform textures
