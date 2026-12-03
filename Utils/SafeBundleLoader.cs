@@ -52,7 +52,7 @@ public static class SafeBundleLoader
         var ab = AssetBundle.LoadFromMemory(res.Repaired);
         if (ab == null)
         {
-            Log.Error("[OCB] Loading repaired bundle {0} failed, using the original", bundle);
+            KLog.Error("[OCB] Loading repaired bundle {0} failed, using the original", bundle);
             return false;
         }
         abm.dictAssetBundleRefs.Add(bundle + 1,
