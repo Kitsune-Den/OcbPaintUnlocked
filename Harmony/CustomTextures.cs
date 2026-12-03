@@ -90,7 +90,7 @@ public class OcbCustomTextures : IModApi
         // Check that result is now in a valid format for vanilla
         // Otherwise this will error down the block loading chain
         if (!resolved.All(x => x >= '0' && x <= '9' || x == ','))
-            Log.Error("Texture name(s) not resolved: {0}", resolved);
+            KLog.Error("Texture name(s) not resolved: {0}", resolved);
     }
 
     // Resolve list of named textures to list of numeric ids
