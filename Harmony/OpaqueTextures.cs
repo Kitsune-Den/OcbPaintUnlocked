@@ -245,7 +245,7 @@ public static class OpaqueTextures
                 data.Init(); // does exactly the same
             }
         }
-        if (skippedTextures > 0) Log.Error(
+        if (skippedTextures > 0) KLog.Error(
             "[OcbCustomTextures] Too many custom textures: they need {0} texture slots, " +
             "but your graphics card supports at most {1}. Skipped the last {2} textures " +
             "({3} slots); they will be missing from the paint menu. Remove a texture or " +

@@ -148,12 +148,12 @@ public static class OcbTextureUtils
             }
             else
             {
-                Log.Error("Invalid on-demand texture {0}", asset);
+                KLog.Error("Invalid on-demand texture {0}", asset);
             }
         }
         else
         {
-            Log.Error("Can't load texture from disk {0}", asset);
+            KLog.Error("Can't load texture from disk {0}", asset);
         }
         return null;
     }
@@ -206,7 +206,7 @@ public static class OcbTextureUtils
     {
         if (src is Texture2DArray arr) arr.SetPixelData(pixels, mip, idx);
         else if (src is Texture2D tex) tex.SetPixelData(pixels, mip);
-        else Log.Error("Invalid texture type to set pixels");
+        else KLog.Error("Invalid texture type to set pixels");
     }
 
     public static void ApplyPixelData(
@@ -215,7 +215,7 @@ public static class OcbTextureUtils
     {
         if (src is Texture2DArray arr) arr.Apply(updateMipmaps, makeNoLongerReadable);
         else if (src is Texture2D tex) tex.Apply(updateMipmaps, makeNoLongerReadable);
-        else Log.Error("Invalid texture type to apply pixels");
+        else KLog.Error("Invalid texture type to apply pixels");
     }
 
     // Copy `src` into `dst[idx]`, assuming that

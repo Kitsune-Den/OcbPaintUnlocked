@@ -97,6 +97,7 @@
   <ItemGroup>
     <Compile Include="Harmony\GrassTextures.cs" />
     <Compile Include="Harmony\OpaqueTextures.cs" />
+    <Compile Include="Utils\KLog.cs" />
     <Compile Include="Utils\HarmonyFieldProxy.cs" />
     <Compile Include="Utils\HarmonyPropertyProxy.cs" />
     <Compile Include="Utils\OcbTextureDumper.cs" />
