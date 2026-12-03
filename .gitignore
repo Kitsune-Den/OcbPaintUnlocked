@@ -2,3 +2,5 @@
 /.vs
 *.pdb
 /.managed-3.0
+/tools/paintload-loop/bin
+/tools/paintload-loop/obj

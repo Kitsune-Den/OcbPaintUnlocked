@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+  <Name value="zz_PaintLoadLoop" />
+  <DisplayName value="Paint load loop (test client only)" />
+  <Version value="0.0.1" />
+  <Description value="Starts Navezgane, spawns, flies around for a minute, writes done.txt and quits. Does nothing unless PAINTLOOP_DIR is set." />
+  <Author value="AdaInTheLab" />
+</xml>
