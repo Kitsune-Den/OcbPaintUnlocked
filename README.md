@@ -261,6 +261,10 @@ These seem implemented fully, but unused for now!
 
 ## Changelog
 
+### Version 0.8.1.10604 (PaintUnlocked 1.6.4)
+
+- Version number only: `CustomTextures.dll` is the one PaintUnlocked 1.6.3 shipped. That build runs on game V3.5 as well as V3.2 and V3.4 (error logging no longer calls the `Log.Error` overloads V3.5 removed), but its version still read `0.8.1.10602`, the same as the older DLL in 1.6.2. From here on the version tells them apart.
+
 ### Version 0.8.1.10602 (PaintUnlocked 1.6.2)
 
 - Repair paint bundles with a broken preload table before loading them. Some bundle tools (KitsunePaint's `build_bundle.py` since April 2026, used for Kitsune Washitsu) prune the AssetBundle's `m_PreloadTable` but keep the old `preloadIndex` values in `m_Container`, so the index points past the end of the table. Unity does not check that range in release builds: `LoadAsset` reads past the table and "preloads" whatever objects those bytes happen to name. Those vanilla objects (gun and zombie prefabs, the farm truck) lose their scripts, and a pooled block prefab later fails to clone with `The file 'none' is corrupted!` and a native crash in `GameObjectPool/PoolItem:Instantiate`, usually just after spawning.
